@@ -10,5 +10,5 @@ public class User
     // Connection from User to Membership
     // List of Memberships
     public ICollection<Membership> Memberships { get; set; } = new List<Membership>();
-
+    public ICollection<ProgressEntry> ProgressEntries {get; set;} = new List<ProgressEntry>();
 }

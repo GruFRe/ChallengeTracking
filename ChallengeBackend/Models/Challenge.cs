@@ -8,10 +8,11 @@ public class Challenge
     public string Name { get; set; } = String.Empty;
     public string Description { get; set; } = String.Empty;
     
-    // Property for Public availability
-    public bool open = false;
+    // Properties FR006
+    public bool Status {get; set; }= false;
+    public bool Visibility {get; set; }= false;
 
-    // Navigation Property for Membership and ProgressEntry once finished
-    public ICollection<Membership> Memberships = new List<Membership>();
-
+    // Navigation Property for Membership and ProgressEntry
+    public ICollection<Membership> Memberships {get; set;} = new List<Membership>();
+    public ICollection<ProgressEntry> ProgressEntries {get; set;} = new List<ProgressEntry>();
 }
