@@ -19,8 +19,9 @@ public class DbSeeder
 
         if(!await _db.Users.AnyAsync(ct))
         {
+            // // DO WOTH USERMANAGER BECAUSE OF IDENTITY AUTH STUFF
             // // Create TEst user
-            // var testUser = new User {Name = "Test", EMail="test@test.test", Password="Test@1234!"};
+            // var testUser = new User {Name = "Test"};
             // // store in DB and wait for changes to get saved
             // _db.Add(testUser);
             // await _db.SaveChangesAsync(ct);

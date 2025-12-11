@@ -13,6 +13,7 @@ using ChallengeBackend.Models;
 using ChallengeBackend.Applikation.Interfaces;
 using ChallengeBackend.Applikation.Services;
 using ChallengeBackend.Endpoints;
+using ChallengeBackend.Infrastructure.Data;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -48,6 +49,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<DbSeeder>();
 
 var app = builder.Build();
 
@@ -58,6 +60,11 @@ if (app.Environment.IsDevelopment())
     // Scalar hosturl/scalar/v1
     app.MapScalarApiReference();
     // Add DBSeeder here too if adjusted to current state, forgot that tbh
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<DbSeeder>();
+        await seeder.SeedAsync();
+    }
 }
 
 app.UseHttpsRedirection();
