@@ -24,3 +24,9 @@
 |FR022| Create Challenge (FE)| /create form with zod validation → POST create challenge → redirect to detail.| Not Started|
 |FR023| Error UX (FE)| Map ProblemDetails (title, errors) to field messages/toasts. Optimistically update today’s progress on success (revert on error).| Not Started|
 |FR024| Docker Ready| Provide Dockerfile for API (multi-stage) and optional Compose (API + SQLite volume). FE can run via Vite; containerization optional this week.| Not Started|
+
+# How to use
+
+clone repo
+
+......
