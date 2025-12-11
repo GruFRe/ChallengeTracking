@@ -11,6 +11,7 @@ using ChallengeBackend.Infrastructure;
 using ChallengeBackend.Models;
 using ChallengeBackend.Applikation.Interfaces;
 using ChallengeBackend.Applikation.Services;
+using ChallengeBackend.Endpoints;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -56,6 +57,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapAuthEndpoints();
 
 app.MapGet("/", () => "Working");
 app.MapGet("/restricted", [Authorize] async (ClaimsPrincipal user) => {
