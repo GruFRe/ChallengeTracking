@@ -1,11 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 // Auth stuff to bemoved later on
 using Microsoft.AspNetCore.Authorization;
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using System.Security.Claims;
+using Scalar.AspNetCore;
 
 using ChallengeBackend.Infrastructure;
 using ChallengeBackend.Models;
@@ -54,6 +55,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    // Scalar hosturl/scalar/v1
+    app.MapScalarApiReference();
+    // Add DBSeeder here too if adjusted to current state, forgot that tbh
 }
 
 app.UseHttpsRedirection();
