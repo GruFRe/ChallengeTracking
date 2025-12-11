@@ -2,7 +2,7 @@ namespace ChallengeBackend.Models;
 
 public class ProgressEntry
 {
-    public Guid ProgressId { get; set; } = Guid.NewGuid();
+    public Guid ProgressEntryId { get; set; } = Guid.NewGuid();
 
     // FK's
     public Guid UserId { get; set; }

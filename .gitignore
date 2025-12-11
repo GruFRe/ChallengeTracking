@@ -9,3 +9,5 @@ Migrations/
 
 # to keep secrets, share an example
 appsettings*.json
+
+*.db
