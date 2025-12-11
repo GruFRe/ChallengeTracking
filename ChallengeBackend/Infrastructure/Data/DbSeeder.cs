@@ -19,11 +19,11 @@ public class DbSeeder
 
         if(!await _db.Users.AnyAsync(ct))
         {
-            // Create TEst user
-            var testUser = new User {Name = "Test", EMail="test@test.test", Password="Test@1234!"};
-            // store in DB and wait for changes to get saved
-            _db.Add(testUser);
-            await _db.SaveChangesAsync(ct);
+            // // Create TEst user
+            // var testUser = new User {Name = "Test", EMail="test@test.test", Password="Test@1234!"};
+            // // store in DB and wait for changes to get saved
+            // _db.Add(testUser);
+            // await _db.SaveChangesAsync(ct);
         }
         
     }

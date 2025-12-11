@@ -1,11 +1,47 @@
 using Microsoft.EntityFrameworkCore;
+// Auth stuff to bemoved later on
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 using ChallengeBackend.Infrastructure;
+using ChallengeBackend.Models;
+using ChallengeBackend.Applikation.Interfaces;
+using ChallengeBackend.Applikation.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext> (options => 
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))); 
+
+// Authentication Stuff
+builder.Services.AddIdentityCore<User>()
+    .AddRoles<IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!));
+ 
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = key,
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+            ValidAudience = builder.Configuration["Jwt:Audience"],
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+ 
+builder.Services.AddAuthorization();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -22,5 +58,16 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.MapGet("/", () => "Working");
+app.MapGet("/restricted", [Authorize] async (ClaimsPrincipal user) => {
+    try{
+        var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        return Results.Ok(200);
+    }
+    catch
+    {
+        return Results.BadRequest("Access denied");     
+    }
+
+});
 
 app.Run();
