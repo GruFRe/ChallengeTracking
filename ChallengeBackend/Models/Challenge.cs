@@ -7,6 +7,7 @@ public class Challenge
     public Guid ChallengeId { get; set; } = Guid.NewGuid();
     public string Name { get; set; } = String.Empty;
     public string Description { get; set; } = String.Empty;
+    public int Amount {get; set;}
     
     // Properties FR006
     public bool Status {get; set; }= false;

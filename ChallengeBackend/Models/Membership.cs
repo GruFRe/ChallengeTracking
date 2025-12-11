@@ -16,4 +16,6 @@ public class Membership
     public Challenge? Challenge { get; set; }
 
     // additional stuff like added, progress, ....
+    public DateTime StartedAt {get; set;} = DateTime.Now;
+    public int Amount {get; set;}
 }
