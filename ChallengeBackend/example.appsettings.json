@@ -1,4 +1,13 @@
 {
+  "ConnectionStrings": {
+    "DefaultConnection": "Data Source=Challenge.db"
+  },
+  "Jwt": {
+    "Key": "dev-only-secret-change-me",
+    "Issuer": "ChallengeApi",
+    "Audience": "ChallengeApi",
+    "ExpiryMinutes": 60
+  },
   "Logging": {
     "LogLevel": {
       "Default": "Information",

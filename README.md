@@ -1,10 +1,10 @@
 |ID| Functional Requirement| Description| Status|
 |--|----------------------|------------|-------|
-|FR001| Project Bootstrap (API)| Initialize ASP.NET Core Minimal API (dotnet new webapi). Enable Scalar/OpenAPI.| In Progress|
-|FR002| EF Core + SQLite| Add EF Core with SQLite provider. Create AppDbContext and register in DI. Connection string Data Source=challenge.db.| Not Started|
-|FR003| Domain Models| Implement User, Challenge, Membership, ProgressEntry with required fields and relationships (User↔Membership↔Challenge; Challenge↔ProgressEntry).| Not Started|
-|FR004| Migrations & Seeding| Create initial migration; apply via CLI. On startup (Dev), seed: 1–2 users, 1 public challenge (status open), and a sample membership.| Not Started|
-|FR005| Auth: Register & Login| Endpoints: POST /auth/register, POST /auth/login returning JWT. Store DisplayName and Email. GET /auth/me returning current user.| Not Started|
+|FR001| Project Bootstrap (API)| Initialize ASP.NET Core Minimal API (dotnet new webapi). Enable Scalar/OpenAPI.| Done |
+|FR002| EF Core + SQLite| Add EF Core with SQLite provider. Create AppDbContext and register in DI. Connection string Data Source=challenge.db.| Done |
+|FR003| Domain Models| Implement User, Challenge, Membership, ProgressEntry with required fields and relationships (User↔Membership↔Challenge; Challenge↔ProgressEntry).| Done |
+|FR004| Migrations & Seeding| Create initial migration; apply via CLI. On startup (Dev), seed: 1–2 users, 1 public challenge (status open), and a sample membership.| Partially Done |
+|FR005| Auth: Register & Login| Endpoints: POST /auth/register, POST /auth/login returning JWT. Store DisplayName and Email. GET /auth/me returning current user.| Done |
 |FR006| Challenges: Create & Read| Endpoints: POST /challenges, GET /challenges?visibility=public&status=(open).| Not Started|
 |FR007| Challenge State Transitions| Owner-only actions: POST /challenges/{id}:start (open→running), POST /challenges/{id}:complete (running→completed). Validate date window.| Not Started|
 |FR008| Memberships: Join/Leave| POST /memberships { challengeId } to join (auto-active if public), DELETE /memberships/{id} to leave. Owner can approve pending (private) via PATCH /memberships/{id}.| Not Started|
