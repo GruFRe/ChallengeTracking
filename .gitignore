@@ -1,0 +1,11 @@
+# Backend Stuff
+obj/
+bin/
+
+# accordingly to AI as long as nothing got altered
+Properties/
+
+Migrations/
+
+# to keep secrets, share an example
+appsettings*.json
