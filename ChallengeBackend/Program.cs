@@ -51,6 +51,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<DbSeeder>();
 
+// Add ChallengeService to "App"
+builder.Services.AddScoped<IChallengeService, ChallengeServiceEF>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

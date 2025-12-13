@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using ChallengeBackend.Models.Enums;
 
 namespace ChallengeBackend.Models;

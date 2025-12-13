@@ -5,7 +5,7 @@ namespace ChallengeBackend.Dtos.Challenge;
 
 // Request === Response
 // Annotated Response with Best Practices = everything required
-public record ChallengeRequestDto(
+public record ChallengeCreateDto(
 
     [property: Required]
     Guid OwnerId,

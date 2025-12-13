@@ -5,6 +5,10 @@ namespace ChallengeBackend.Dtos.Challenge;
 
 // Annoteated Response with Best Practices = everything required
 public record ChallengeResponseDto(
+
+    [property: Required]
+    Guid ChallengeId,
+
     [property: Required, StringLength(100, MinimumLength = 3)]
     string Name,
 
