@@ -10,9 +10,9 @@ public class Challenge
     public string Description { get; set; } = String.Empty;
     public int Amount {get; set;}
 
-    public Guid OwnerId;
-    public DateTime StartDate;
-    public DateTime EndDate;
+    public Guid OwnerId {get; set;}
+    public DateTime StartDate {get; set;}
+    public DateTime EndDate {get; set;}
     
     // Properties FR006
     public Status Status {get; set; }

@@ -1,3 +1,4 @@
+using ChallengeBackend.Models.Enums;
 using Microsoft.AspNetCore.Components.Routing;
 
 namespace ChallengeBackend.Models;
@@ -18,4 +19,7 @@ public class Membership
     // additional stuff like added, progress, ....
     public DateTime StartedAt {get; set;} = DateTime.Now;
     public int Amount {get; set;}
+
+    public Status Status {get; set;}
+    public DateTime JoinedAt {get; set;}
 }

@@ -51,7 +51,8 @@ public class DbSeeder
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now.AddDays(3),
                 Status = Status.Open,
-                Visibility = Visibility.Public
+                Visibility = Visibility.Public,
+                // add second user as member??
             };
         }        
     }
