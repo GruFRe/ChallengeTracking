@@ -12,7 +12,7 @@ using ChallengeBackend.Infrastructure;
 using ChallengeBackend.Models;
 using ChallengeBackend.Applikation.Interfaces;
 using ChallengeBackend.Applikation.Services;
-using ChallengeBackend.Endpoints;
+using ChallengeBackend.Api.Endpoints;
 using ChallengeBackend.Infrastructure.Data;
 
 

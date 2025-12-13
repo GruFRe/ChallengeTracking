@@ -1,6 +1,8 @@
-using ChallengeBackend.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+using ChallengeBackend.Models;
+using ChallengeBackend.Models.Enums;
 
 namespace ChallengeBackend.Infrastructure.Data;
 
@@ -36,7 +38,21 @@ public class DbSeeder
         // If empty seed challenges
         if(!await _db.Challenges.AnyAsync(ct))
         {
-            var challengeOne = new Challenge {};
+            // Get UserID from newly created Users to assign them
+            var users = _db.Users.ToArray();
+
+            // Create new challenge and pass in first UserId as Ownder
+            var challengeOne = new Challenge 
+            {
+                Name= "Test Challenge", 
+                Description = "Testing the seeding", 
+                Amount = 3, 
+                OwnerId = users[0].Id, // Assign first User as Owner of Challenge
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now.AddDays(3),
+                Status = Status.Open,
+                Visibility = Visibility.Public
+            };
         }        
     }
 }

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using ChallengeBackend.Dtos.Auth;
 using ChallengeBackend.Applikation.Interfaces;
  
-namespace ChallengeBackend.Endpoints;
+namespace ChallengeBackend.Api.Endpoints;
  
 public static class AuthEndpoints
 {
