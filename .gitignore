@@ -10,4 +10,9 @@ Migrations/
 # to keep secrets, share an example
 appsettings*.json
 
+# DB Files and working/temp stuff from dotnet
 *.db*
+
+
+# IDE Settings
+.vscode/
