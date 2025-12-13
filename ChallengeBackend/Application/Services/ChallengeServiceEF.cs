@@ -11,6 +11,10 @@ public class ChallengeServiceEF: IChallengeService
 {
     private readonly ApplicationDbContext _db;
 
+    public ChallengeServiceEF(ApplicationDbContext db)
+    {
+        _db = db;
+    }
     public async Task<IEnumerable<ChallengeResponseDto>> ListAsync()
     {
         // Get all challenges

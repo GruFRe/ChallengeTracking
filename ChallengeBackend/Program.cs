@@ -76,6 +76,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapAuthEndpoints();
+app.ChallengeEndpoints();
 
 app.MapGet("/", () => "Working");
 app.MapGet("/restricted", [Authorize] async (ClaimsPrincipal user) => {

@@ -40,20 +40,54 @@ public class DbSeeder
         {
             // Get UserID from newly created Users to assign them
             var users = _db.Users.ToArray();
+            if (users.Length < 2) return; // Sicherstellen, dass genug User existieren
 
-            // Create new challenge and pass in first UserId as Ownder
+            // Challenge anlegen
             var challengeOne = new Challenge 
             {
-                Name= "Test Challenge", 
+                Name = "Test Challenge", 
                 Description = "Testing the seeding", 
                 Amount = 3, 
                 OwnerId = users[0].Id, // Assign first User as Owner of Challenge
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now.AddDays(3),
                 Status = Status.Open,
-                Visibility = Visibility.Public,
-                // add second user as member??
+                Visibility = Visibility.Public
             };
-        }        
+
+            // Memberships hinzufügen
+            var membershipOwner = new Membership
+            {
+                UserId = users[0].Id,
+                Challenge = challengeOne,
+                Amount = 3,
+                Status = Status.Open,
+                JoinedAt = DateTime.Now,
+                StartedAt = DateTime.Now
+            };
+            var membershipMember = new Membership
+            {
+                UserId = users[1].Id,
+                Challenge = challengeOne,
+                Amount = 1,
+                Status = Status.Open,
+                JoinedAt = DateTime.Now,
+                StartedAt = DateTime.Now
+            };
+            challengeOne.Memberships.Add(membershipOwner);
+            challengeOne.Memberships.Add(membershipMember);
+
+            // ProgressEntry Beispiel
+            var progressEntry = new ProgressEntry
+            {
+                UserId = users[1].Id,
+                Challenge = challengeOne
+            };
+            challengeOne.ProgressEntries.Add(progressEntry);
+
+            // Challenge speichern
+            _db.Challenges.Add(challengeOne);
+            await _db.SaveChangesAsync(ct);
+        }
     }
 }

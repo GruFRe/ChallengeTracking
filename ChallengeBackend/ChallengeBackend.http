@@ -54,3 +54,8 @@ Content-Type: application/json
     "email": "{{userOneMail}}",
     "password": "{{userOnePass}}"
 }
+
+###
+# Test DB Challenge Seeding
+
+GET {{ChallengeBackend_HostAddress}}/challenges HTTP/1.1
