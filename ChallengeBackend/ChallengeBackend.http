@@ -56,6 +56,11 @@ Content-Type: application/json
 }
 
 ###
-# Test DB Challenge Seeding
+# Test DB Challenge Seeding && GET Challenge/ Endpoint
 
 GET {{ChallengeBackend_HostAddress}}/challenges HTTP/1.1
+
+###
+# Add a Challenge to the DB
+
+POST {{ChallengeBackend_HostAddress}}/challemges
