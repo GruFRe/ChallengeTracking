@@ -4,6 +4,8 @@ using ChallengeBackend.Models.Enums;
 using ChallengeBackend.Applikation.Interfaces;
 using ChallengeBackend.Dtos.Challenge;
 using ChallengeBackend.Models;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace ChallengeBackend.Api.Endpoints;
 
@@ -40,5 +42,22 @@ public static class ChallengeEndpoint
         .WithValidation<ChallengeCreateDto>()
         .Produces<ChallengeResponseDto>()
         .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        // Create an Endpoint for each Action (:start) seperatedly
+        group.MapPost("/{id:guid}:start", [Authorize] async (
+            Guid id,                                                // Route Parameter
+            ClaimsPrincipal user,                                   // User object from Token
+            [FromServices] IChallengeService challengeService       // own Services for Challenge Management
+            ) =>
+        {
+            // CHeck for ID in Token
+            var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // early return
+            if(userId == null) return Results.Unauthorized();
+
+            // satisfy compiler while coding, pass in newly created challenge
+            return Results.Ok();
+        });
     }
 }

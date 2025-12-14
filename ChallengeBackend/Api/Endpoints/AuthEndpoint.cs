@@ -34,13 +34,20 @@ public static class AuthEndpoints
         .Produces(StatusCodes.Status401Unauthorized);
  
         // Get current user
-        group.MapGet("/me", [Authorize] async (ClaimsPrincipal user, IAuthService authService) =>
-        {
+        // Authorize takes caare of auth -> logged in status from User
+        group.MapGet("/me", [Authorize] async (
+            ClaimsPrincipal user,       // User object from Token 
+            IAuthService authService    // Auth service
+        ) => {
+            // GEts ID from Token
             var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+            // early return
             if (userId is null)
                 return Results.Unauthorized();
  
+            // Get User from DB using ID from Token
             var currentUser = await authService.GetCurrentUserAsync(userId);
+            // return accordingly
             return currentUser is not null ? Results.Ok(currentUser) : Results.NotFound();
         });
     }
