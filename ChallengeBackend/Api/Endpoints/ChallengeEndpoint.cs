@@ -50,14 +50,31 @@ public static class ChallengeEndpoint
             [FromServices] IChallengeService challengeService       // own Services for Challenge Management
             ) =>
         {
-            // CHeck for ID in Token
+            // Check for ID in Token
             var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
+
 
             // early return
             if(userId == null) return Results.Unauthorized();
 
-            // satisfy compiler while coding, pass in newly created challenge
-            return Results.Ok();
+            if(Guid.TryParse(userId, out var parsedId)) return Results.BadRequest();
+            
+            // create new DTO with id and new status
+            ChallengeUpdateDto updatedStatusDto = new(id, null, null,null, null, null, Status.Running, null);
+
+            // Call updated Update FN
+            var updateResult = await challengeService.UpdateAsync(
+                id, 
+                parsedId,
+                updatedStatusDto
+            );
+
+            // Handle error return values accordingly
+            if(updateResult.Status == ChallengeUpdateStatus.NotFound) return Results.NotFound(404);
+            if(updateResult.Status == ChallengeUpdateStatus.Forbid) return Results.Forbid();
+
+            // satisfy compiler while coding, pass in updated challenge
+            return Results.Ok(updateResult.Data);
         });
     }
 }

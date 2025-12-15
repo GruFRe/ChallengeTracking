@@ -23,6 +23,7 @@ public class ChallengeServiceEF: IChallengeService
         // get selected Data and assign it to DTO with positional args
         var resultDtoList = resultChallengeList.Select(challenge => new ChallengeResponseDto(
             challenge.ChallengeId,
+            challenge.OwnerId,
             challenge.Name,
             challenge.Description,
             challenge.Amount,
@@ -34,6 +35,7 @@ public class ChallengeServiceEF: IChallengeService
         // return result
         return resultDtoList;
     }
+
     public async Task<ChallengeResponseDto?> GetAsync(Guid id)
     {
         var result = await _db.Challenges.FirstOrDefaultAsync(c => c.ChallengeId == id);
@@ -43,6 +45,7 @@ public class ChallengeServiceEF: IChallengeService
         // assign again with positional args
         return new ChallengeResponseDto (
             result.ChallengeId,
+            result.OwnerId,
             result.Name,
             result.Description,
             result.Amount,
@@ -74,6 +77,7 @@ public class ChallengeServiceEF: IChallengeService
         // Create another DTO and assign values from newly created Challenge to return
         return new ChallengeResponseDto(
             challengeToAdd.ChallengeId,
+            challengeToAdd.OwnerId,
             challengeToAdd.Name,
             challengeToAdd.Description,
             challengeToAdd.Amount,
@@ -84,39 +88,64 @@ public class ChallengeServiceEF: IChallengeService
         );
     }
 
-    public async Task<ChallengeResponseDto?> UpdateAsync(Guid id, ChallengeUpdateDto dto)
+    public async Task<ChallengeUpdateResult<ChallengeResponseDto>> UpdateAsync(Guid challengeId,Guid ownerId, ChallengeUpdateDto dto)
     {
         // search for item
-        var result = await _db.Challenges.FirstOrDefaultAsync(c => c.ChallengeId == id);
+        var searchResult = await _db.Challenges.FirstOrDefaultAsync(c => c.ChallengeId == challengeId);
 
         // early return if nothing i found
-        if(result == null) return null;
+        if(searchResult == null) return new ChallengeUpdateResult<ChallengeResponseDto>(ChallengeUpdateStatus.NotFound, null);
+
+        // Check for Ownership before 
+        if(searchResult.OwnerId != ownerId) return new ChallengeUpdateResult<ChallengeResponseDto>(
+            ChallengeUpdateStatus.Forbid, 
+            null
+        );
+
+        // add other checks here
 
         // assign values wich are not null
-        if(!String.IsNullOrEmpty(dto.Name)) result.Name = dto.Name;
-        if(!String.IsNullOrEmpty(dto.Description)) result.Description = dto.Description;
-        if(dto.Amount != null) result.Amount = (int)dto.Amount;
+        if(!String.IsNullOrEmpty(dto.Name)) searchResult.Name = dto.Name;
+        if(!String.IsNullOrEmpty(dto.Description)) searchResult.Description = dto.Description;
+        if(dto.Amount != null) searchResult.Amount = (int)dto.Amount;
 
-        if(dto.StartDate != null) result.StartDate = (DateTime)dto.StartDate;
-        if(dto.EndDate != null) result.EndDate = (DateTime)dto.EndDate;
+        if(dto.StartDate != null) searchResult.StartDate = (DateTime)dto.StartDate;
 
-        if(dto.Status != null) result.Status = (Status)dto.Status;
-        if(dto.Visibility != null) result.Visibility = (Visibility)dto.Visibility;
+        // Check for new EndDate, since new startdate already got assign only check this one
+        if(dto.EndDate != null && dto.EndDate > searchResult.StartDate) searchResult.EndDate = (DateTime)dto.EndDate;
+
+        if(dto.Status != null){
+            
+            // only allow going forward for now
+            if(searchResult.Status == Status.Open && dto.Status == Status.Running && DateTime.Now >= searchResult.StartDate) 
+                searchResult.Status = (Status)dto.Status;
+
+            if(searchResult.Status == Status.Running && dto.Status == Status.Completed && DateTime.Now >= searchResult.EndDate ) 
+                searchResult.Status = (Status)dto.Status;
+
+        }
+
+        if(dto.Visibility != null) searchResult.Visibility = (Visibility)dto.Visibility;
 
         // save to db
         await _db.SaveChangesAsync();
         
         // return DTO again
-        return new ChallengeResponseDto(
-            result.ChallengeId,
-            result.Name,
-            result.Description,
-            result.Amount,
-            result.StartDate,
-            result.EndDate,
-            result.Status,
-            result.Visibility
+        ChallengeResponseDto responseData = new ChallengeResponseDto(
+            searchResult.ChallengeId,
+            searchResult.OwnerId,
+            searchResult.Name,
+            searchResult.Description,
+            searchResult.Amount,
+            searchResult.StartDate,
+            searchResult.EndDate,
+            searchResult.Status,
+            searchResult.Visibility
         );
+
+        // New Model to keep Logic inside and return somethign wich is handleable outside to give user feedback accordingly
+        ChallengeUpdateResult<ChallengeResponseDto> result = new (ChallengeUpdateStatus.Succes, responseData);
+        return result;
     }
 
     public async Task<bool?> DeleteAsync(Guid id)

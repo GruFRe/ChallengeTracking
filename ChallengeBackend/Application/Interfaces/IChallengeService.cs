@@ -10,6 +10,6 @@ public interface IChallengeService
     Task<IEnumerable<ChallengeResponseDto>> ListAsync();
     Task<ChallengeResponseDto?> GetAsync(Guid id);
     Task<ChallengeResponseDto> CreateAsync(ChallengeCreateDto dto);
-    Task<ChallengeResponseDto?> UpdateAsync(Guid id, ChallengeUpdateDto dto);
+    Task<ChallengeUpdateResult<ChallengeResponseDto>> UpdateAsync(Guid id, Guid ownerId, ChallengeUpdateDto dto);
     Task<bool?> DeleteAsync( Guid id);
 }

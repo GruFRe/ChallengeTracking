@@ -9,6 +9,9 @@ public record ChallengeResponseDto(
     [property: Required]
     Guid ChallengeId,
 
+    [property: Required]
+    Guid OwnerId,
+
     [property: Required, StringLength(100, MinimumLength = 3)]
     string Name,
 
